@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interactive Product Tour — TeliKart B2B Platform</title>
+  <meta name="description" content="Explore an interactive concept preview of the TeliKart Business Owner Mobile App and Web-Based Admin Panel.">
+  <meta name="theme-color" content="#0B2E53">
+  <link rel="icon" type="image/png" href="assets/logo/telikart-logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem('telikart-theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="header-sticky-wrap">
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="site-logo" href="index.html" aria-label="TeliKart Home">
+          <img class="logo-for-light" src="assets/logo/telikart-logo-wordmark.png" alt="TeliKart logo" width="144" height="75">
+          <img class="logo-for-dark" src="assets/logo/telikart-logo-light.png" alt="TeliKart logo" width="144" height="75">
+        </a>
+        <div class="header-controls">
+          <nav class="site-nav" aria-label="Primary">
+          <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+            <span>Menu</span>
+          </button>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li class="nav-dropdown">
+              <button class="dropdown-trigger has-current" type="button" aria-expanded="false" aria-controls="platform-menu" popovertarget="platform-menu">
+                <span>Platform</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <ul id="platform-menu" class="dropdown-list">
+                <li><a href="features.html"><span class="dd-title">Core Features</span><span class="dd-sub">Release 1 modules &amp; 16-field profiles</span></a></li>
+                <li><a href="product-tour.html" aria-current="page"><span class="dd-title">Interactive Product Tour</span><span class="dd-sub">Click through Mobile App &amp; Admin UI</span></a></li>
+                <li><a href="ecosystem.html"><span class="dd-title">B2B Ecosystem</span><span class="dd-sub">Value chain &amp; match simulator</span></a></li>
+                <li><a href="architecture.html"><span class="dd-title">Tech &amp; Security</span><span class="dd-sub">Stack, privacy &amp; agile delivery</span></a></li>
+              </ul>
+            </li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="nav-cta-item">
+              <a class="btn btn-primary btn-sm nav-cta" href="contact.html?topic=join">Join Community</a>
+            </li>
+          </ul>
+          </nav>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle light and dark mode">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <span class="theme-label">Dark</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Platform</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Interactive Product Tour</span>
+        </nav>
+        <h1>Experience Both Sides of the TeliKart Ecosystem.</h1>
+        <p>Explore our interactive UI concept tour—switch seamlessly between the Business Owner Mobile Application and the Web-Based Administrator Console.</p>
+      </div>
+    </section>
+
+    <section class="section section-soft">
+      <div class="container">
+        <div style="text-align: center;">
+          <div class="tour-mode-bar" role="tablist" aria-label="Select product view">
+            <button type="button" class="tour-mode-btn" role="tab" aria-selected="true" data-tour-mode="mobile">Business Owner Mobile App</button>
+            <button type="button" class="tour-mode-btn" role="tab" aria-selected="false" data-tour-mode="admin">Web-Based Admin Panel</button>
+          </div>
+        </div>
+
+        <!-- Mode 1: Mobile App Interactive Studio -->
+        <div class="tour-shell reveal" data-tour-shell="mobile">
+          <div class="tour-split">
+            <div>
+              <p class="section-eyebrow">Planned Android &amp; iOS Experience</p>
+              <h2 class="section-title" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">Interactive Mobile App Screens</h2>
+              <p class="section-lead" style="margin-bottom: 1.5rem;">Select any screen below to preview how registered business owners navigate TeliKart on mobile.</p>
+
+              <div class="screen-nav-list" role="tablist" aria-label="Mobile screens">
+                <button type="button" class="screen-nav-btn" role="tab" aria-selected="true" data-screen="dashboard">
+                  <strong>1. Community Dashboard</strong>
+                  <span>Welcome summary, profile status, quick search, and recent admin-shared recommendations.</span>
+                </button>
+                <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" data-screen="directory">
+                  <strong>2. Business Directory &amp; Filters</strong>
+                  <span>Browse registered businesses by category, subcategory, and geographic location.</span>
+                </button>
+                <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" data-screen="profile">
+                  <strong>3. Structured Business Profile</strong>
+                  <span>Present company details, logo, GST (optional), and products/services for approval.</span>
+                </button>
+                <button type="button" class="screen-nav-btn" role="tab" aria-selected="false" data-screen="connections">
+                  <strong>4. My Business Connections</strong>
+                  <span>Review recommended partner profiles shared by the admin along with contact details.</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="device-stage">
+              <div class="phone-frame">
+                <div class="phone-notch" aria-hidden="true"></div>
+                <div class="phone-screen">
+                  <div class="phone-statusbar" aria-hidden="true">
+                    <span>9:41</span>
+                    <span class="phone-signal"><i></i><i></i><i></i></span>
+                  </div>
+                  <div class="phone-header">
+                    <img src="assets/logo/telikart-logo-wordmark.png" alt="TeliKart" width="88" height="46">
+                    <span class="phone-bell" aria-hidden="true">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path></svg>
+                      <b class="phone-dot"></b>
+                    </span>
+                  </div>
+
+                  <!-- View 1: Dashboard -->
+                  <div class="phone-screen-view" data-screen-view="dashboard">
+                    <div class="phone-greeting" style="margin-bottom: 8px;">
+                      <span class="phone-small">Sample Owner View</span>
+                      <strong>Community Dashboard</strong>
+                    </div>
+                    <div class="phone-search" style="margin-bottom: 8px;">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                      <span>Search businesses…</span>
+                    </div>
+                    <div class="phone-mini-card" style="margin-bottom: 8px;">
+                      <div class="pmc-head">
+                        <span class="pmc-avatar pmc-teal">A</span>
+                        <div><strong>Sample Business Profile</strong><span>Status: Approved Listing</span></div>
+                      </div>
+                      <div class="pmc-meter"><span></span></div>
+                    </div>
+                    <div class="phone-section-label" style="margin-bottom: 6px;">Recent Recommendation</div>
+                    <div class="phone-rec-card">
+                      <div class="pmc-head">
+                        <span class="pmc-avatar pmc-navy">S</span>
+                        <div><strong>Matched Supplier Profile</strong><span>Shared by Administrator</span></div>
+                      </div>
+                      <span class="phone-rec-pill">Open Connection</span>
+                    </div>
+                  </div>
+
+                  <!-- View 2: Directory -->
+                  <div class="phone-screen-view" data-screen-view="directory" hidden>
+                    <div class="phone-greeting" style="margin-bottom: 8px;">
+                      <span class="phone-small">Explore Businesses</span>
+                      <strong>Business Directory</strong>
+                    </div>
+                    <div class="phone-chips" style="margin-bottom: 8px;">
+                      <span class="chip-active">Manufacturing</span>
+                      <span>Logistics</span>
+                      <span>Location</span>
+                    </div>
+                    <div class="phone-mini-card" style="margin-bottom: 8px;">
+                      <div class="pmc-head">
+                        <span class="pmc-avatar pmc-navy">M</span>
+                        <div><strong>Sample Manufacturing Firm</strong><span>Category Placeholder · City</span></div>
+                      </div>
+                      <span class="phone-rec-pill">View Products &amp; Services</span>
+                    </div>
+                    <div class="phone-mini-card">
+                      <div class="pmc-head">
+                        <span class="pmc-avatar pmc-teal">L</span>
+                        <div><strong>Sample Freight Partner</strong><span>Logistics Community · State</span></div>
+                      </div>
+                      <span class="phone-rec-pill">View Profile Details</span>
+                    </div>
+                  </div>
+
+                  <!-- View 3: Profile -->
+                  <div class="phone-screen-view" data-screen-view="profile" hidden>
+                    <div class="phone-greeting" style="margin-bottom: 8px;">
+                      <span class="phone-small">Profile Management</span>
+                      <strong>Company Showcase</strong>
+                    </div>
+                    <div class="phone-mini-card" style="margin-bottom: 8px;">
+                      <div class="pmc-head">
+                        <span class="pmc-avatar pmc-teal">C</span>
+                        <div><strong>Company Name Placeholder</strong><span>Est. Year · Category &amp; Subcategory</span></div>
+                      </div>
+                    </div>
+                    <div class="phone-mini-card" style="font-size: 0.66rem; color: var(--text-muted); line-height: 1.5;">
+                      <strong style="color: var(--navy); display: block; margin-bottom: 4px;">Profile Fields Included:</strong>
+                      • Products &amp; Services List<br>
+                      • City, District &amp; State<br>
+                      • Optional Website &amp; GST<br>
+                      • Business Images &amp; Logo
+                    </div>
+                  </div>
+
+                  <!-- View 4: Connections -->
+                  <div class="phone-screen-view" data-screen-view="connections" hidden>
+                    <div class="phone-greeting" style="margin-bottom: 8px;">
+                      <span class="phone-small">Recommendation History</span>
+                      <strong>My Business Connections</strong>
+                    </div>
+                    <div class="phone-rec-card" style="margin-bottom: 8px;">
+                      <div class="pmc-head">
+                        <span class="pmc-avatar pmc-teal">V</span>
+                        <div><strong>Recommended Vendor</strong><span>Requirement Match · Date Placeholder</span></div>
+                      </div>
+                      <span class="phone-rec-pill">Contact &amp; Website</span>
+                    </div>
+                    <div class="phone-rec-card">
+                      <div class="pmc-head">
+                        <span class="pmc-avatar pmc-navy">D</span>
+                        <div><strong>Recommended Distributor</strong><span>Shared by Admin · History Log</span></div>
+                      </div>
+                      <span class="phone-rec-pill">Initiate Outreach</span>
+                    </div>
+                  </div>
+
+                  <div class="phone-tabbar" aria-hidden="true">
+                    <span class="pt-active">Home</span>
+                    <span>Directory</span>
+                    <span>Matches</span>
+                    <span>Profile</span>
+                  </div>
+                </div>
+              </div>
+              <p class="device-caption">Interactive Concept UI Preview — uses placeholder labels; live mobile apps are planned for release.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mode 2: Web Admin Panel Interactive Workbench -->
+        <div class="tour-shell reveal" data-tour-shell="admin" hidden>
+          <div style="margin-bottom: 1.5rem;">
+            <p class="section-eyebrow">Centralized Administration</p>
+            <h2 class="section-title" style="font-size: clamp(1.5rem, 2.5vw, 2rem);">Web-Based Admin Panel Workbench</h2>
+            <p class="section-lead">Preview how administrators review profiles, organize communities, and match requirements inside the browser console.</p>
+          </div>
+
+          <div class="browser-frame">
+            <div class="browser-chrome">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="browser-url">admin.telikart.concept / workbench</div>
+              <span style="font-size: 0.72rem; opacity: 0.75;">Concept Preview</span>
+            </div>
+
+            <div class="admin-shell">
+              <div class="admin-sidebar" role="tablist" aria-label="Admin console views">
+                <button type="button" class="admin-nav-btn" role="tab" aria-selected="true" data-admin-tab="overview">Dashboard Overview</button>
+                <button type="button" class="admin-nav-btn" role="tab" aria-selected="false" data-admin-tab="approvals">Profile Approvals</button>
+                <button type="button" class="admin-nav-btn" role="tab" aria-selected="false" data-admin-tab="communities">Communities &amp; Sectors</button>
+                <button type="button" class="admin-nav-btn" role="tab" aria-selected="false" data-admin-tab="matchmaker">Matchmaking Desk</button>
+              </div>
+
+              <div class="admin-main">
+                <div class="admin-view" data-admin-view="overview">
+                  <h3>Admin Dashboard Metrics (Schema Overview)</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">Core operational indicators tracked by administrators in Release 1.</p>
+                  <div class="admin-kpi-grid">
+                    <div class="admin-kpi-card"><span>Metric Slot 01</span><strong>Registered Business Owners</strong></div>
+                    <div class="admin-kpi-card"><span>Metric Slot 02</span><strong>Total Active Businesses</strong></div>
+                    <div class="admin-kpi-card"><span>Metric Slot 03</span><strong>Pending Profile Approvals</strong></div>
+                    <div class="admin-kpi-card"><span>Metric Slot 04</span><strong>Business Communities</strong></div>
+                    <div class="admin-kpi-card"><span>Metric Slot 05</span><strong>Business Requirements</strong></div>
+                    <div class="admin-kpi-card"><span>Metric Slot 06</span><strong>Recommendations Shared</strong></div>
+                  </div>
+                </div>
+
+                <div class="admin-view" data-admin-view="approvals" hidden>
+                  <h3>Business Profile Approval Queue</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">Admins verify business details, categories, and listings before activation.</p>
+                  <div class="admin-row"><div><strong>Sample Applicant Company A</strong><span>Category: Manufacturing · Location Placeholder</span></div><span class="status-pill status-future">Pending Review</span></div>
+                  <div class="admin-row"><div><strong>Sample Applicant Company B</strong><span>Category: IT &amp; Software · Location Placeholder</span></div><span class="status-pill status-yes">Approved</span></div>
+                  <div class="admin-row"><div><strong>Sample Applicant Company C</strong><span>Category: Logistics · Location Placeholder</span></div><span class="status-pill status-enhanced">Verification Check</span></div>
+                </div>
+
+                <div class="admin-view" data-admin-view="communities" hidden>
+                  <h3>Community &amp; Category Organizer</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">Assign businesses into industry, geographic, or business-type communities.</p>
+                  <div class="admin-row"><div><strong>Manufacturing Community</strong><span>Subcategories &amp; Member Assignments</span></div><span class="status-pill status-yes">Active</span></div>
+                  <div class="admin-row"><div><strong>Construction &amp; Infrastructure</strong><span>Contractors, Builders &amp; Suppliers</span></div><span class="status-pill status-yes">Active</span></div>
+                  <div class="admin-row"><div><strong>Healthcare &amp; Medical</strong><span>Equipment &amp; Pharmaceutical Network</span></div><span class="status-pill status-yes">Active</span></div>
+                </div>
+
+                <div class="admin-view" data-admin-view="matchmaker" hidden>
+                  <h3>Assisted Requirement Matchmaking Desk</h3>
+                  <p style="font-size: 0.88rem; color: var(--text-muted); margin-top: 0.25rem;">Search the directory against a requirement and share multiple matching business profiles.</p>
+                  <div class="admin-row"><div><strong>Requirement Record #R1-01 (Placeholder)</strong><span>Matching Parameters: Category · Subcategory · Products · Location · Keywords</span></div><span class="status-pill status-enhanced">In Matching</span></div>
+                  <div class="admin-row"><div><strong>Selected Candidate Profiles</strong><span>Share directly to requesting owner’s mobile app with push alert</span></div><span class="status-pill status-yes">Ready to Share</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-white section-compact">
+      <div class="container">
+        <div class="cta-banner reveal">
+          <div class="cta-banner-text">
+            <h2>Explore How Businesses Connect Across the Value Chain</h2>
+            <p>Try our interactive B2B Matchmaking Simulator or inspect the technology stack powering TeliKart.</p>
+          </div>
+          <div class="cta-banner-actions">
+            <a class="btn btn-white btn-lg" href="ecosystem.html">B2B Ecosystem</a>
+            <a class="btn btn-outline-light btn-lg" href="architecture.html">Tech &amp; Security</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo" aria-label="TeliKart Home">
+            <img src="assets/logo/telikart-logo-light.png" alt="TeliKart logo" width="152" height="79" loading="lazy">
+          </a>
+          <p class="footer-tagline">Our Community. Our Business. Our Growth.</p>
+          <p class="footer-desc">A centralized B2B business networking and collaboration ecosystem helping businesses connect, discover opportunities, and grow together.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Platform</h3>
+          <ul>
+            <li><a href="features.html">Core Features</a></li>
+            <li><a href="product-tour.html">Interactive Product Tour</a></li>
+            <li><a href="ecosystem.html">B2B Ecosystem</a></li>
+            <li><a href="architecture.html">Tech &amp; Security</a></li>
+            <li><a href="roadmap.html">Release Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="categories.html">Business Categories</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact Placeholders</h3>
+          <ul class="footer-contact-list">
+            <li><span class="fc-label">Email</span><span>hello@yourdomain.com</span></li>
+            <li><span class="fc-label">Phone</span><span>+XX XXXXX XXXXX</span></li>
+            <li><span class="fc-label">Address</span><span>City, State, Country</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 TeliKart. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+</body>
+</html>
