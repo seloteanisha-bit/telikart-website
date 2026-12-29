@@ -376,7 +376,7 @@
     const bars = Array.from(roundsSection.querySelectorAll('.r-progress .seg'));
 
     const updateRounds = () => {
-      if (window.innerWidth <= 820) return;
+      if (window.innerWidth <= 900) return;
       const rect = roundsSection.getBoundingClientRect();
       const total = Math.max(1, roundsSection.offsetHeight - window.innerHeight);
       const p = Math.min(1, Math.max(0, -rect.top / total));
