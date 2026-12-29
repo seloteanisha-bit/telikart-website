@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Stack &amp; Security Architecture — TeliKart</title>
+  <meta name="description" content="Explore TeliKart's proposed technology stack, 10 security and privacy safeguards, and Agile sprint execution methodology.">
+  <meta name="theme-color" content="#0B2E53">
+  <link rel="icon" type="image/png" href="assets/logo/telikart-logo-mark.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="header-sticky-wrap">
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="site-logo" href="index.html" aria-label="TeliKart Home">
+          <img src="assets/logo/telikart-logo-wordmark.png" alt="TeliKart logo" width="144" height="75">
+        </a>
+        <nav class="site-nav" aria-label="Primary">
+          <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+            <span>Menu</span>
+          </button>
+          <ul id="site-menu" class="site-menu" popover="auto">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li class="nav-dropdown">
+              <button class="dropdown-trigger has-current" type="button" aria-expanded="false" aria-controls="platform-menu" popovertarget="platform-menu">
+                <span>Platform</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </button>
+              <ul id="platform-menu" class="dropdown-list">
+                <li><a href="features.html"><span class="dd-title">Core Features</span><span class="dd-sub">Release 1 modules &amp; 16-field profiles</span></a></li>
+                <li><a href="product-tour.html"><span class="dd-title">Interactive Product Tour</span><span class="dd-sub">Click through Mobile App &amp; Admin UI</span></a></li>
+                <li><a href="ecosystem.html"><span class="dd-title">B2B Ecosystem</span><span class="dd-sub">Value chain &amp; match simulator</span></a></li>
+                <li><a href="architecture.html" aria-current="page"><span class="dd-title">Tech &amp; Security</span><span class="dd-sub">Stack, privacy &amp; agile delivery</span></a></li>
+              </ul>
+            </li>
+            <li><a href="categories.html">Categories</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="roadmap.html">Roadmap</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li class="nav-cta-item">
+              <a class="btn btn-primary btn-sm nav-cta" href="contact.html?topic=join">Join Community</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container page-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Platform</span>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Tech &amp; Security</span>
+        </nav>
+        <h1>Scalable Architecture Built for Trust &amp; Long-Term Growth.</h1>
+        <p>TeliKart's proposed software stack pairs a shared-codebase mobile app with a React.js admin console, RESTful backend APIs, MySQL storage, and privacy-first access controls.</p>
+      </div>
+    </section>
+
+    <!-- Visual Architecture Split -->
+    <section class="section section-white">
+      <div class="container split-layout">
+        <div class="reveal">
+          <p class="section-eyebrow">Proposed Technology Stack</p>
+          <h2 class="section-title">Unified Mobile, Admin &amp; Cloud Infrastructure</h2>
+          <p class="section-lead" style="margin-bottom: 1.5rem;">
+            Designed for maintainability and speed, the planned mobile application uses a shared codebase across Android and iOS while communicating securely with a centralized REST API and relational database.
+          </p>
+          <ul class="check-list">
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>Android &amp; iOS Apps:</strong> React Native shared codebase</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>Web Admin Panel:</strong> React.js centralized management console</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>Backend &amp; APIs:</strong> Node.js &amp; Express.js REST API architecture</li>
+            <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><strong>Database &amp; Storage:</strong> MySQL + Cloud Object Storage + AWS / Cloud Hosting</li>
+          </ul>
+        </div>
+
+        <div class="reveal">
+          <div class="media-frame">
+            <img src="assets/images/tech-architecture.jpg" alt="Isometric illustration of TeliKart's mobile app, web admin console, API security shield, and database infrastructure" width="1200" height="900" loading="lazy">
+            <div class="media-caption">
+              <span class="media-caption-dot" aria-hidden="true"></span>
+              <span>Protected Mobile, Web &amp; Centralized Cloud Layers</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Complete Technology Stack Table -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Component Mapping</p>
+          <h2 class="section-title">Recommended Software Stack</h2>
+        </div>
+
+        <div class="grid-3">
+          <article class="card card-interactive reveal"><span class="card-num">MOBILE</span><h3>Android &amp; iOS Apps</h3><p><strong>React Native</strong> — unified cross-platform codebase reducing development and ongoing maintenance effort.</p></article>
+          <article class="card card-interactive reveal"><span class="card-num">WEB ADMIN</span><h3>Administrator Panel</h3><p><strong>React.js</strong> — responsive web workspace for profile approvals, directory curation, and assisted matching.</p></article>
+          <article class="card card-interactive reveal"><span class="card-num">BACKEND</span><h3>API &amp; Business Logic</h3><p><strong>Node.js &amp; Express.js</strong> — structured REST APIs connecting mobile users, admin controls, and database.</p></article>
+          <article class="card card-interactive reveal"><span class="card-num">DATABASE</span><h3>Centralized Data Store</h3><p><strong>MySQL</strong> — relational storage for accounts, profiles, categories, communities, requirements, and matches.</p></article>
+          <article class="card card-interactive reveal"><span class="card-num">AUTH &amp; ALERTS</span><h3>OTP &amp; Push Notifications</h3><p><strong>OTP-based Auth + Firebase Cloud Messaging</strong> for verified access and instant recommendation alerts.</p></article>
+          <article class="card card-interactive reveal"><span class="card-num">INFRASTRUCTURE</span><h3>Hosting &amp; Media Storage</h3><p><strong>AWS / Cloud Hosting + Cloud Object Storage</strong> for scalable uptime, logos, images, and documents.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 Security & Privacy Controls -->
+    <section class="section section-navy">
+      <div class="container">
+        <div class="section-header section-header-light reveal">
+          <p class="section-eyebrow eyebrow-light">Data Protection</p>
+          <h2 class="section-title">10 Built-In Security &amp; Privacy Safeguards</h2>
+          <p class="section-subtitle">Business contact details and recommendations are governed strictly by platform privacy and consent policies.</p>
+        </div>
+
+        <div class="grid-4">
+          <div class="card-dark reveal"><h3>01. Secure Auth</h3><p>Mobile OTP verification and session protection.</p></div>
+          <div class="card-dark reveal"><h3>02. Role-Based Access</h3><p>Granular permissions separating owners and admins.</p></div>
+          <div class="card-dark reveal"><h3>03. Admin Protection</h3><p>Protected access barriers around management routes.</p></div>
+          <div class="card-dark reveal"><h3>04. HTTPS Encryption</h3><p>Secure API transport across every client endpoint.</p></div>
+          <div class="card-dark reveal"><h3>05. Data Sanitization</h3><p>Input validation preventing malformed or unsafe payloads.</p></div>
+          <div class="card-dark reveal"><h3>06. Controlled Visibility</h3><p>Approval workflow prior to public community listing.</p></div>
+          <div class="card-dark reveal"><h3>07. Contact Privacy</h3><p>Privacy settings controlling how contact data appears.</p></div>
+          <div class="card-dark reveal"><h3>08. Safe File Uploads</h3><p>Validated handling of logos, images, and documents.</p></div>
+          <div class="card-dark reveal"><h3>09. Backup Strategy</h3><p>Scheduled database backups protecting platform records.</p></div>
+          <div class="card-dark reveal"><h3>10. Account Controls</h3><p>Clean account activation and deactivation management.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Agile Execution Methodology -->
+    <section class="section section-white">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow">Execution Methodology</p>
+          <h2 class="section-title">10-Stage Agile Sprint Delivery</h2>
+          <p class="section-subtitle">Structured into transparent sprints with regular demonstrations and stakeholder sign-off.</p>
+        </div>
+
+        <div class="phase-list reveal">
+          <div class="phase-card"><span class="phase-id">Stage 01</span><h3>Requirement Analysis</h3><p>Scope finalization and functional specification alignment.</p></div>
+          <div class="phase-card"><span class="phase-id">Stage 02</span><h3>UI/UX Design &amp; Approval</h3><p>Visual system, screen prototypes, and usability sign-off.</p></div>
+          <div class="phase-card"><span class="phase-id">Stage 03</span><h3>Database &amp; APIs</h3><p>MySQL schema design and core REST endpoint development.</p></div>
+          <div class="phase-card"><span class="phase-id">Stage 04</span><h3>Mobile App Build</h3><p>Android and iOS interface screens and state integration.</p></div>
+          <div class="phase-card"><span class="phase-id">Stage 05</span><h3>Admin Panel Build</h3><p>All 8 web-based administration and matchmaking modules.</p></div>
+          <div class="phase-card"><span class="phase-id">Stage 06</span><h3>Module Integration</h3><p>Connecting mobile, web admin, OTP, and push notifications.</p></div>
+          <div class="phase-card"><span class="phase-id">Stage 07</span><h3>QA &amp; Bug Fixing</h3><p>Comprehensive functional, security, and responsive testing.</p></div>
+          <div class="phase-card"><span class="phase-id">Stage 08</span><h3>User Acceptance (UAT)</h3><p>Client walkthroughs and real-world workflow validation.</p></div>
+          <div class="phase-card"><span class="phase-id">Stage 09</span><h3>Production Launch</h3><p>Cloud deployment and Android / iOS store submission support.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="footer-logo" aria-label="TeliKart Home">
+            <img src="assets/logo/telikart-logo-light.png" alt="TeliKart logo" width="152" height="79" loading="lazy">
+          </a>
+          <p class="footer-tagline">Our Community. Our Business. Our Growth.</p>
+          <p class="footer-desc">A centralized B2B business networking and collaboration ecosystem helping businesses connect, discover opportunities, and grow together.</p>
+        </div>
+        <div class="footer-col">
+          <h3>Platform</h3>
+          <ul>
+            <li><a href="features.html">Core Features</a></li>
+            <li><a href="product-tour.html">Interactive Product Tour</a></li>
+            <li><a href="ecosystem.html">B2B Ecosystem</a></li>
+            <li><a href="architecture.html">Tech &amp; Security</a></li>
+            <li><a href="roadmap.html">Release Roadmap</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Explore</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="categories.html">Business Categories</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>Contact Placeholders</h3>
+          <ul class="footer-contact-list">
+            <li><span class="fc-label">Email</span><span>hello@yourdomain.com</span></li>
+            <li><span class="fc-label">Phone</span><span>+XX XXXXX XXXXX</span></li>
+            <li><span class="fc-label">Address</span><span>City, State, Country</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Copyright &copy; 2026 TeliKart. All rights reserved.</p>
+        <div class="footer-legal">
+          <a href="privacy.html">Privacy Policy</a>
+          <span aria-hidden="true">&middot;</span>
+          <a href="terms.html">Terms &amp; Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+</body>
+</html>
