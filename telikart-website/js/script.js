@@ -1,49 +1,51 @@
 /* ==========================================================================
-   TeliKart — Multi-Page B2B Business Community Platform Interactions
-   Vanilla JavaScript · Progressive Enhancement · Accessible Controls
+   TeliKart — Cinema-Grade B2B Platform Interactive Script
+   3D Network Canvas · Scroll-Lit Statement · Pinned Story · Theme Toggle
    ========================================================================== */
 
 (() => {
   'use strict';
 
   document.documentElement.classList.add('js-ready');
+  requestAnimationFrame(() => document.body.classList.add('ready'));
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ------------------------------------------------------------------------
-     0. Theme Mode Toggle (Light / Dark with localStorage persistence)
+     0. Theme Mode Toggle (Cinema Dark Default / Light Mode Toggle)
      ------------------------------------------------------------------------ */
   const THEME_KEY = 'telikart-theme';
   const themeToggle = document.getElementById('theme-toggle');
   const themeMeta = document.querySelector('meta[name="theme-color"]');
-  const colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
   const getInitialTheme = () => {
     try {
       const saved = localStorage.getItem(THEME_KEY);
-      if (saved === 'dark' || saved === 'light') return saved;
+      if (saved === 'light' || saved === 'dark') return saved;
     } catch (_) {
       // Ignore storage restrictions
     }
-    return colorSchemeMedia.matches ? 'dark' : 'light';
+    return 'dark';
   };
 
   const applyTheme = (theme) => {
-    const isDark = theme === 'dark';
+    const isLight = theme === 'light';
     document.documentElement.dataset.theme = theme;
     if (themeMeta) {
-      themeMeta.setAttribute('content', isDark ? '#05162B' : '#0B2E53');
+      themeMeta.setAttribute('content', isLight ? '#F4F8FA' : '#071321');
     }
     if (themeToggle) {
-      themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      themeToggle.setAttribute('aria-pressed', isLight ? 'false' : 'true');
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
       const labelEl = themeToggle.querySelector('.theme-label');
-      if (labelEl) labelEl.textContent = isDark ? 'Light' : 'Dark';
+      if (labelEl) labelEl.textContent = isLight ? 'Dark' : 'Light';
     }
   };
 
   applyTheme(getInitialTheme());
 
   themeToggle?.addEventListener('click', () => {
-    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
     applyTheme(nextTheme);
     try {
       localStorage.setItem(THEME_KEY, nextTheme);
@@ -52,17 +54,118 @@
     }
   });
 
-  colorSchemeMedia.addEventListener?.('change', (e) => {
-    try {
-      if (localStorage.getItem(THEME_KEY)) return;
-    } catch (_) {
-      // Ignore
+  /* ------------------------------------------------------------------------
+     1. Fixed 3D Perspective Network & Particle Constellation Canvas (#gl)
+     ------------------------------------------------------------------------ */
+  const canvas = document.getElementById('gl');
+  if (canvas) {
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      let w = 0;
+      let h = 0;
+      let dpr = 1;
+      let pointerX = 0;
+      let pointerY = 0;
+
+      const nodeCount = 58;
+      const nodes = Array.from({ length: nodeCount }, () => ({
+        x: (Math.random() - 0.5) * 1.8,
+        y: (Math.random() - 0.5) * 1.4,
+        z: Math.random() * 1.4 + 0.35,
+        vx: (Math.random() - 0.5) * 0.00045,
+        vy: (Math.random() - 0.5) * 0.00035,
+        r: Math.random() * 2 + 1.1,
+        accent: Math.random() > 0.45,
+      }));
+
+      const resize = () => {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+
+      resize();
+      window.addEventListener('resize', resize, { passive: true });
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          pointerX = (e.clientX / (w || 1) - 0.5) * 0.14;
+          pointerY = (e.clientY / (h || 1) - 0.5) * 0.14;
+        },
+        { passive: true }
+      );
+
+      const renderFrame = () => {
+        ctx.clearRect(0, 0, w, h);
+        const isLight = document.documentElement.dataset.theme === 'light';
+        const scrollShift = (window.scrollY || 0) * 0.00025;
+
+        const projected = nodes.map((n) => {
+          if (!prefersReducedMotion) {
+            n.x += n.vx;
+            n.y += n.vy;
+            if (n.x > 0.95 || n.x < -0.95) n.vx *= -1;
+            if (n.y > 0.75 || n.y < -0.75) n.vy *= -1;
+          }
+          const depth = n.z;
+          const sx = w * 0.5 + ((n.x - pointerX / depth) * w * 0.62) / depth;
+          const sy = h * 0.5 + ((n.y - pointerY / depth - scrollShift * 0.35) * h * 0.62) / depth;
+          return { sx, sy, depth, r: n.r / depth, accent: n.accent };
+        });
+
+        // Draw connecting network edges
+        for (let i = 0; i < projected.length; i += 1) {
+          const a = projected[i];
+          for (let j = i + 1; j < projected.length; j += 1) {
+            const b = projected[j];
+            const dx = a.sx - b.sx;
+            const dy = a.sy - b.sy;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 165) {
+              const alpha = (1 - dist / 165) * (isLight ? 0.18 : 0.28);
+              ctx.strokeStyle =
+                a.accent || b.accent
+                  ? `rgba(26, 214, 197, ${alpha})`
+                  : isLight
+                  ? `rgba(11, 46, 83, ${alpha})`
+                  : `rgba(148, 195, 235, ${alpha * 0.65})`;
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(a.sx, a.sy);
+              ctx.lineTo(b.sx, b.sy);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Draw glowing vertices
+        for (const p of projected) {
+          ctx.fillStyle = p.accent
+            ? isLight
+              ? 'rgba(1, 182, 166, 0.75)'
+              : 'rgba(26, 214, 197, 0.85)'
+            : isLight
+            ? 'rgba(11, 46, 83, 0.35)'
+            : 'rgba(220, 238, 255, 0.45)';
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, Math.max(1.2, p.r * 1.4), 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        if (!prefersReducedMotion) {
+          requestAnimationFrame(renderFrame);
+        }
+      };
+
+      renderFrame();
     }
-    applyTheme(e.matches ? 'dark' : 'light');
-  });
+  }
 
   /* ------------------------------------------------------------------------
-     1. Scroll Progress Bar Fallback (when CSS scroll() timeline unsupported)
+     2. Scroll Reading Progress Bar Fallback
      ------------------------------------------------------------------------ */
   const progressBar = document.querySelector('.scroll-progress');
   if (progressBar && !CSS.supports('animation-timeline: scroll()')) {
@@ -73,16 +176,14 @@
     };
     syncProgress();
     window.addEventListener('scroll', syncProgress, { passive: true });
-    window.addEventListener('resize', syncProgress, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
-     2. Adaptive Header Layout + Nested Platform Dropdown (per navbar spec)
+     3. Adaptive Floating Pill Header & Platform Popover Dropdown
      ------------------------------------------------------------------------ */
   const header = document.getElementById('site-header');
   const headerInner = header?.querySelector('.header-inner');
   const navMenu = document.getElementById('site-menu');
-  const headerStickyWrap = document.querySelector('.header-sticky-wrap');
   const dropdownItems = Array.from(document.querySelectorAll('.nav-dropdown'));
 
   let lastMeasuredWidth = 0;
@@ -124,7 +225,6 @@
   const updateNavLayout = (force = false) => {
     if (!header || !headerInner || !navMenu) return;
     const currentWidth = header.clientWidth;
-
     if (!force && !wasWide && currentWidth <= lastMeasuredWidth) return;
 
     const menuWasOpen =
@@ -151,7 +251,7 @@
         try {
           navMenu.showPopover();
         } catch (_) {
-          // Ignore if already open
+          // Ignore
         }
       }
     }
@@ -180,7 +280,6 @@
       const submenu = item.querySelector('.dropdown-list');
       if (!trigger || !submenu) return;
 
-      // Narrow mode click disclosure
       trigger.addEventListener('click', (e) => {
         if (!header.classList.contains('is-wide')) {
           const nextHidden = !submenu.hidden;
@@ -188,7 +287,6 @@
           trigger.setAttribute('aria-expanded', nextHidden ? 'false' : 'true');
           return;
         }
-        // Wide mode: clicking while hover-previewing pins it open instead of closing
         if (item.dataset.previewing === 'true') {
           item.dataset.previewing = 'false';
           e.preventDefault();
@@ -199,11 +297,8 @@
         if (!header.classList.contains('is-wide')) return;
         const isOpen = e.newState === 'open';
         trigger.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        if (isOpen) {
-          positionFallbackPopover(trigger, submenu);
-        } else {
-          item.dataset.previewing = 'false';
-        }
+        if (isOpen) positionFallbackPopover(trigger, submenu);
+        else item.dataset.previewing = 'false';
       });
 
       item.addEventListener('pointerenter', (e) => {
@@ -211,15 +306,13 @@
           !header.classList.contains('is-wide') ||
           !window.matchMedia('(hover: hover)').matches ||
           e.pointerType === 'touch'
-        ) {
-          return;
-        }
+        ) return;
         if (!submenu.matches(':popover-open') && typeof submenu.showPopover === 'function') {
           try {
             item.dataset.previewing = 'true';
             submenu.showPopover({ source: trigger });
           } catch (_) {
-            // Safe fallback
+            // Safe
           }
         }
       });
@@ -233,7 +326,7 @@
           try {
             submenu.hidePopover();
           } catch (_) {
-            // Safe fallback
+            // Safe
           }
         }
       });
@@ -249,7 +342,7 @@
           try {
             submenu.hidePopover();
           } catch (_) {
-            // Safe fallback
+            // Safe
           }
         }
       });
@@ -257,43 +350,111 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Sticky Header Scroll-State Fallback
+     4. Scroll-Lit Statement (Word-by-Word Lighting on Scroll)
      ------------------------------------------------------------------------ */
-  if (headerStickyWrap) {
-    const syncStickyState = () => {
-      headerStickyWrap.classList.toggle('is-stuck', window.scrollY > 12);
+  const stmt = document.getElementById('scroll-statement');
+  if (stmt) {
+    const words = Array.from(stmt.querySelectorAll('.wd'));
+    const updateStatement = () => {
+      const rect = stmt.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.6 + rect.height)));
+      const litCount = Math.round(progress * words.length);
+      words.forEach((w, idx) => w.classList.toggle('lit', idx < litCount));
     };
-    syncStickyState();
-    window.addEventListener('scroll', syncStickyState, { passive: true });
+    updateStatement();
+    window.addEventListener('scroll', updateStatement, { passive: true });
   }
 
   /* ------------------------------------------------------------------------
-     4. Cursor-Reactive Subtle Spotlight Sheen on Interactive Cards
+     5. Pinned 3-Stage Story Choreography (.rounds)
+     ------------------------------------------------------------------------ */
+  const roundsSection = document.querySelector('.rounds');
+  if (roundsSection) {
+    const nums = Array.from(roundsSection.querySelectorAll('.r-num span'));
+    const panels = Array.from(roundsSection.querySelectorAll('.r-panel'));
+    const bars = Array.from(roundsSection.querySelectorAll('.r-progress .seg'));
+
+    const updateRounds = () => {
+      if (window.innerWidth <= 820) return;
+      const rect = roundsSection.getBoundingClientRect();
+      const total = Math.max(1, roundsSection.offsetHeight - window.innerHeight);
+      const p = Math.min(1, Math.max(0, -rect.top / total));
+      const count = panels.length;
+      const activeIdx = Math.min(count - 1, Math.floor(p * count));
+
+      nums.forEach((n, i) => n.classList.toggle('on', i === activeIdx));
+      panels.forEach((panel, i) => panel.classList.toggle('on', i === activeIdx));
+      bars.forEach((seg, i) => {
+        seg.classList.toggle('on', i === activeIdx);
+        const fill = seg.querySelector('i');
+        if (fill) {
+          const segStart = i / count;
+          const segSpan = 1 / count;
+          const segProgress = Math.min(1, Math.max(0, (p - segStart) / segSpan));
+          fill.style.width = `${segProgress * 100}%`;
+        }
+      });
+    };
+
+    updateRounds();
+    window.addEventListener('scroll', updateRounds, { passive: true });
+    window.addEventListener('resize', updateRounds, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     6. Scroll-Filling Timeline Rail (.timeline)
+     ------------------------------------------------------------------------ */
+  const timelineRail = document.querySelector('.timeline .rail');
+  const tlItems = Array.from(document.querySelectorAll('.tl-item'));
+  if (timelineRail && tlItems.length) {
+    const updateRail = () => {
+      const parent = timelineRail.parentElement;
+      if (!parent) return;
+      const rect = parent.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      const p = Math.min(1, Math.max(0, (vh * 0.72 - rect.top) / Math.max(1, rect.height)));
+      timelineRail.style.setProperty('--p', p.toFixed(3));
+      tlItems.forEach((item) => {
+        const ir = item.getBoundingClientRect();
+        item.classList.toggle('on', ir.top < vh * 0.72);
+      });
+    };
+    updateRail();
+    window.addEventListener('scroll', updateRail, { passive: true });
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Cursor-Reactive Radial Spotlight & 3D Ecosystem Stage Tilt
      ------------------------------------------------------------------------ */
   if (window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.card-interactive').forEach((card) => {
+    document.querySelectorAll('.card-interactive, .bento-card').forEach((card) => {
       card.addEventListener('pointermove', (e) => {
         const rect = card.getBoundingClientRect();
         card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
         card.style.setProperty('--my', `${e.clientY - rect.top}px`);
       });
     });
+
+    const ecoMap = document.querySelector('.ecosystem-map');
+    const ecoStage = document.querySelector('.ecosystem-stage');
+    if (ecoMap && ecoStage && !prefersReducedMotion) {
+      ecoStage.addEventListener('pointermove', (e) => {
+        const rect = ecoStage.getBoundingClientRect();
+        const nx = (e.clientX - rect.left) / rect.width - 0.5;
+        const ny = (e.clientY - rect.top) / rect.height - 0.5;
+        ecoMap.style.setProperty('--ry', `${(nx * 10).toFixed(2)}deg`);
+        ecoMap.style.setProperty('--rx', `${(8 - ny * 10).toFixed(2)}deg`);
+      });
+      ecoStage.addEventListener('pointerleave', () => {
+        ecoMap.style.setProperty('--ry', '0deg');
+        ecoMap.style.setProperty('--rx', '8deg');
+      });
+    }
   }
 
   /* ------------------------------------------------------------------------
-     5. Marquee Pause / Play Control (WCAG 2.2.2)
-     ------------------------------------------------------------------------ */
-  const marqueeBand = document.querySelector('.marquee-band');
-  const marqueeToggle = document.getElementById('marquee-toggle');
-  if (marqueeBand && marqueeToggle) {
-    marqueeToggle.addEventListener('click', () => {
-      const paused = marqueeBand.classList.toggle('is-paused');
-      marqueeToggle.textContent = paused ? 'Play' : 'Pause';
-    });
-  }
-
-  /* ------------------------------------------------------------------------
-     6. Hero Network Card Connector Highlighting
+     8. Hero Network Card Connector Highlighting
      ------------------------------------------------------------------------ */
   const heroCards = document.querySelectorAll('.network-card[data-node]');
   const heroLines = document.querySelectorAll('.connector-line[data-node]');
@@ -306,7 +467,32 @@
   });
 
   /* ------------------------------------------------------------------------
-     7. Interactive Business Connection Ecosystem Diagram
+     9. Live Architectural Blueprint Mode Switcher (.bp)
+     ------------------------------------------------------------------------ */
+  const bpModes = document.querySelectorAll('.bp-modes button[data-bp]');
+  const bpLabel = document.getElementById('bp-mode-label');
+  const bpRoutes = document.querySelectorAll('.bp-route-group');
+
+  if (bpModes.length && bpRoutes.length) {
+    bpModes.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.dataset.bp;
+        bpModes.forEach((b) => b.classList.toggle('on', b === btn));
+        bpRoutes.forEach((g) => {
+          g.style.opacity = g.dataset.bpGroup === mode ? '1' : '0.22';
+        });
+        if (bpLabel) {
+          bpLabel.textContent =
+            mode === 'r1'
+              ? 'Release 1 · Admin-Assisted Matchmaking Active'
+              : 'Release 2 · Self-Service Requirement Flow Active';
+        }
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     10. Interactive Business Connection Ecosystem Diagram
      ------------------------------------------------------------------------ */
   const roleData = {
     manufacturers: {
@@ -375,14 +561,12 @@
       }
     };
 
-    ecoNodes.forEach((btn) => {
-      btn.addEventListener('click', () => activateRole(btn.dataset.role));
-    });
+    ecoNodes.forEach((btn) => btn.addEventListener('click', () => activateRole(btn.dataset.role)));
     activateRole('manufacturers');
   }
 
   /* ------------------------------------------------------------------------
-     8. Ecosystem Matchmaking Flow Simulator (ecosystem.html)
+     11. Ecosystem Matchmaking Flow Simulator (ecosystem.html)
      ------------------------------------------------------------------------ */
   const simRole = document.getElementById('sim-role');
   const simIndustry = document.getElementById('sim-industry');
@@ -398,18 +582,10 @@
       const industry = simIndustry.value;
       const intent = simIntent.value;
 
-      if (simStep1) {
-        simStep1.textContent = `A ${role} in ${industry} communicates a "${intent}" requirement to the TeliKart administrator.`;
-      }
-      if (simStep2) {
-        simStep2.textContent = `Admin logs the requirement record with preferred category (${industry}), scope, and target location.`;
-      }
-      if (simStep3) {
-        simStep3.textContent = `Directory is filtered across Category, Subcategory, Products/Services, Location, Description & Keywords.`;
-      }
-      if (simStep4) {
-        simStep4.textContent = `Selected approved profiles matching "${intent}" in ${industry} are shared to the owner's Connections feed.`;
-      }
+      if (simStep1) simStep1.textContent = `A ${role} in ${industry} communicates a "${intent}" requirement to the TeliKart administrator.`;
+      if (simStep2) simStep2.textContent = `Admin logs the requirement record with preferred category (${industry}), scope, and target location.`;
+      if (simStep3) simStep3.textContent = `Directory is filtered across Category, Subcategory, Products/Services, Location, Description & Keywords.`;
+      if (simStep4) simStep4.textContent = `Selected approved profiles matching "${intent}" in ${industry} are shared to the owner's Connections feed.`;
     };
 
     [simRole, simIndustry, simIntent].forEach((el) => el.addEventListener('change', updateSimulator));
@@ -417,7 +593,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     9. Interactive Product Tour Switchers (product-tour.html)
+     12. Interactive Product Tour Switchers (product-tour.html)
      ------------------------------------------------------------------------ */
   const tourModeBtns = document.querySelectorAll('.tour-mode-btn[data-tour-mode]');
   const tourShells = document.querySelectorAll('.tour-shell[data-tour-shell]');
@@ -465,7 +641,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     10. Categories Page Live Filter & Search
+     13. Categories Page Live Filter & Search
      ------------------------------------------------------------------------ */
   const filterButtons = document.querySelectorAll('.filter-btn[data-filter]');
   const categorySearch = document.getElementById('category-search');
@@ -508,7 +684,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     11. How It Works — Accessible Workflow Tabs
+     14. How It Works — Accessible Workflow Tabs
      ------------------------------------------------------------------------ */
   const tabButtons = document.querySelectorAll('.tab-btn[role="tab"]');
   const tabPanels = document.querySelectorAll('.workflow-panel[role="tabpanel"]');
@@ -540,7 +716,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     12. Contact Page URL Prefill & Accessible Validation
+     15. Contact Page URL Prefill & Accessible Validation
      ------------------------------------------------------------------------ */
   const form = document.getElementById('contact-form');
   const successBanner = document.getElementById('form-success');
@@ -761,26 +937,26 @@
   }
 
   /* ------------------------------------------------------------------------
-     13. Staggered Scroll Reveal Animations (Progressive Enhancement)
+     16. Staggered Scroll Reveal (.reveal, .rise)
      ------------------------------------------------------------------------ */
-  const revealItems = Array.from(document.querySelectorAll('.reveal'));
-  // Assign subtle stagger delays to sibling .reveal cards inside grid containers
-  document.querySelectorAll('.grid-2, .grid-3, .grid-4, .bento-grid, .phase-list, .workflow-steps, .process-timeline').forEach((container) => {
-    const children = Array.from(container.children).filter((c) => c.classList.contains('reveal'));
-    children.forEach((child, idx) => {
-      child.style.setProperty('--reveal-delay', `${Math.min(idx, 7) * 55}ms`);
+  const revealItems = Array.from(document.querySelectorAll('.reveal, .rise:not(.hero .rise)'));
+  document
+    .querySelectorAll('.grid-2, .grid-3, .grid-4, .bento, .bento-grid, .phase-list, .workflow-steps, .process-timeline')
+    .forEach((container) => {
+      const children = Array.from(container.children).filter(
+        (c) => c.classList.contains('reveal') || c.classList.contains('rise')
+      );
+      children.forEach((child, idx) => {
+        child.style.setProperty('--reveal-delay', `${Math.min(idx, 7) * 65}ms`);
+      });
     });
-  });
 
-  if (
-    'IntersectionObserver' in window &&
-    window.matchMedia('(prefers-reduced-motion: no-preference)').matches
-  ) {
+  if ('IntersectionObserver' in window && !prefersReducedMotion) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add('is-in-view');
+            entry.target.classList.add('is-in-view', 'in');
             observer.unobserve(entry.target);
           }
         });
@@ -789,11 +965,11 @@
     );
     revealItems.forEach((el) => revealObserver.observe(el));
   } else {
-    revealItems.forEach((el) => el.classList.add('is-in-view'));
+    revealItems.forEach((el) => el.classList.add('is-in-view', 'in'));
   }
 
   /* ------------------------------------------------------------------------
-     14. Back-to-Top Button
+     17. Back-to-Top Button
      ------------------------------------------------------------------------ */
   const backToTop = document.getElementById('back-to-top');
   if (backToTop) {
