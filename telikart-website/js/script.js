@@ -9,6 +9,59 @@
   document.documentElement.classList.add('js-ready');
 
   /* ------------------------------------------------------------------------
+     0. Theme Mode Toggle (Light / Dark with localStorage persistence)
+     ------------------------------------------------------------------------ */
+  const THEME_KEY = 'telikart-theme';
+  const themeToggle = document.getElementById('theme-toggle');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  const colorSchemeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+  const getInitialTheme = () => {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch (_) {
+      // Ignore storage restrictions
+    }
+    return colorSchemeMedia.matches ? 'dark' : 'light';
+  };
+
+  const applyTheme = (theme) => {
+    const isDark = theme === 'dark';
+    document.documentElement.dataset.theme = theme;
+    if (themeMeta) {
+      themeMeta.setAttribute('content', isDark ? '#05162B' : '#0B2E53');
+    }
+    if (themeToggle) {
+      themeToggle.setAttribute('aria-pressed', isDark ? 'true' : 'false');
+      themeToggle.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      const labelEl = themeToggle.querySelector('.theme-label');
+      if (labelEl) labelEl.textContent = isDark ? 'Light' : 'Dark';
+    }
+  };
+
+  applyTheme(getInitialTheme());
+
+  themeToggle?.addEventListener('click', () => {
+    const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+    applyTheme(nextTheme);
+    try {
+      localStorage.setItem(THEME_KEY, nextTheme);
+    } catch (_) {
+      // Ignore storage restrictions
+    }
+  });
+
+  colorSchemeMedia.addEventListener?.('change', (e) => {
+    try {
+      if (localStorage.getItem(THEME_KEY)) return;
+    } catch (_) {
+      // Ignore
+    }
+    applyTheme(e.matches ? 'dark' : 'light');
+  });
+
+  /* ------------------------------------------------------------------------
      1. Scroll Progress Bar Fallback (when CSS scroll() timeline unsupported)
      ------------------------------------------------------------------------ */
   const progressBar = document.querySelector('.scroll-progress');
