@@ -483,9 +483,9 @@
         });
         if (bpLabel) {
           bpLabel.textContent =
-            mode === 'r1'
-              ? 'Release 1 · Admin-Assisted Matchmaking Active'
-              : 'Release 2 · Self-Service Requirement Flow Active';
+            mode === 'curated'
+              ? 'Curated · Guided Partner Introductions Active'
+              : 'Direct · Open Community Collaboration Active';
         }
       });
     });
@@ -528,7 +528,7 @@
     'business-owners': {
       title: 'Business Owners',
       description:
-        'Build a credible company profile, browse curated industry directories, share requirements with the administrator in Release 1, and receive tailored recommendations.',
+        'Build a credible company showcase, browse curated industry directories, share partnership goals, and connect with vetted businesses.',
       connections: ['Suppliers', 'Service Providers', 'Manufacturers', 'Wholesalers'],
     },
   };
@@ -582,10 +582,10 @@
       const industry = simIndustry.value;
       const intent = simIntent.value;
 
-      if (simStep1) simStep1.textContent = `A ${role} in ${industry} communicates a "${intent}" requirement to the TeliKart administrator.`;
-      if (simStep2) simStep2.textContent = `Admin logs the requirement record with preferred category (${industry}), scope, and target location.`;
-      if (simStep3) simStep3.textContent = `Directory is filtered across Category, Subcategory, Products/Services, Location, Description & Keywords.`;
-      if (simStep4) simStep4.textContent = `Selected approved profiles matching "${intent}" in ${industry} are shared to the owner's Connections feed.`;
+      if (simStep1) simStep1.textContent = `A ${role} in ${industry} outlines a "${intent}" goal inside the community hub.`;
+      if (simStep2) simStep2.textContent = `Key parameters—sector (${industry}), specialty, and region—are organized for discovery.`;
+      if (simStep3) simStep3.textContent = `Relevant member companies across ${industry} are surfaced and evaluated for fit.`;
+      if (simStep4) simStep4.textContent = `High-fit partner profiles for "${intent}" are shared so teams can connect directly.`;
     };
 
     [simRole, simIndustry, simIntent].forEach((el) => el.addEventListener('change', updateSimulator));
