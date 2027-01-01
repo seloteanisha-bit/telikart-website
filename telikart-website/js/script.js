@@ -938,7 +938,52 @@
   }
 
   /* ------------------------------------------------------------------------
-     21. Back-to-Top Button
+     21. Hero Heading Typing Text Animation (#tk-type-word)
+     ------------------------------------------------------------------------ */
+  const typeEl = document.getElementById('tk-type-word');
+  if (typeEl) {
+    const words = (typeEl.dataset.words || 'Connect.|Collaborate.|Grow Together.')
+      .split('|')
+      .map((w) => w.trim())
+      .filter(Boolean);
+    if (words.length > 1) {
+      let wordIdx = 0;
+      let charIdx = words[0].length;
+      let deleting = false;
+
+      const stepType = () => {
+        const current = words[wordIdx];
+        if (!deleting) {
+          charIdx += 1;
+          typeEl.textContent = current.slice(0, charIdx);
+          if (charIdx >= current.length) {
+            deleting = true;
+            setTimeout(stepType, 1600);
+            return;
+          }
+          setTimeout(stepType, 95);
+        } else {
+          charIdx -= 1;
+          typeEl.textContent = current.slice(0, Math.max(0, charIdx));
+          if (charIdx <= 0) {
+            deleting = false;
+            wordIdx = (wordIdx + 1) % words.length;
+            setTimeout(stepType, 320);
+            return;
+          }
+          setTimeout(stepType, 55);
+        }
+      };
+
+      setTimeout(() => {
+        deleting = true;
+        stepType();
+      }, 1500);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     22. Back-to-Top Button
      ------------------------------------------------------------------------ */
   const backToTop = document.getElementById('back-to-top');
   if (backToTop) {
