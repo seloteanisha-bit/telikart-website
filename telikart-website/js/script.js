@@ -55,116 +55,6 @@
   });
 
   /* ------------------------------------------------------------------------
-     1. Fixed 3D Perspective Network & Particle Constellation Canvas (#gl)
-     ------------------------------------------------------------------------ */
-  const canvas = document.getElementById('gl');
-  if (canvas) {
-    const ctx = canvas.getContext('2d');
-    if (ctx) {
-      let w = 0;
-      let h = 0;
-      let dpr = 1;
-      let pointerX = 0;
-      let pointerY = 0;
-
-      const nodeCount = 58;
-      const nodes = Array.from({ length: nodeCount }, () => ({
-        x: (Math.random() - 0.5) * 1.8,
-        y: (Math.random() - 0.5) * 1.4,
-        z: Math.random() * 1.4 + 0.35,
-        vx: (Math.random() - 0.5) * 0.00045,
-        vy: (Math.random() - 0.5) * 0.00035,
-        r: Math.random() * 2 + 1.1,
-        accent: Math.random() > 0.45,
-      }));
-
-      const resize = () => {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
-        w = window.innerWidth;
-        h = window.innerHeight;
-        canvas.width = Math.floor(w * dpr);
-        canvas.height = Math.floor(h * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      };
-
-      resize();
-      window.addEventListener('resize', resize, { passive: true });
-      window.addEventListener(
-        'pointermove',
-        (e) => {
-          pointerX = (e.clientX / (w || 1) - 0.5) * 0.14;
-          pointerY = (e.clientY / (h || 1) - 0.5) * 0.14;
-        },
-        { passive: true }
-      );
-
-      const renderFrame = () => {
-        ctx.clearRect(0, 0, w, h);
-        const isLight = document.documentElement.dataset.theme === 'light';
-        const scrollShift = (window.scrollY || 0) * 0.00025;
-
-        const projected = nodes.map((n) => {
-          if (!prefersReducedMotion) {
-            n.x += n.vx;
-            n.y += n.vy;
-            if (n.x > 0.95 || n.x < -0.95) n.vx *= -1;
-            if (n.y > 0.75 || n.y < -0.75) n.vy *= -1;
-          }
-          const depth = n.z;
-          const sx = w * 0.5 + ((n.x - pointerX / depth) * w * 0.62) / depth;
-          const sy = h * 0.5 + ((n.y - pointerY / depth - scrollShift * 0.35) * h * 0.62) / depth;
-          return { sx, sy, depth, r: n.r / depth, accent: n.accent };
-        });
-
-        // Draw connecting network edges
-        for (let i = 0; i < projected.length; i += 1) {
-          const a = projected[i];
-          for (let j = i + 1; j < projected.length; j += 1) {
-            const b = projected[j];
-            const dx = a.sx - b.sx;
-            const dy = a.sy - b.sy;
-            const dist = Math.hypot(dx, dy);
-            if (dist < 165) {
-              const alpha = (1 - dist / 165) * (isLight ? 0.18 : 0.28);
-              ctx.strokeStyle =
-                a.accent || b.accent
-                  ? `rgba(26, 214, 197, ${alpha})`
-                  : isLight
-                  ? `rgba(11, 46, 83, ${alpha})`
-                  : `rgba(148, 195, 235, ${alpha * 0.65})`;
-              ctx.lineWidth = 1;
-              ctx.beginPath();
-              ctx.moveTo(a.sx, a.sy);
-              ctx.lineTo(b.sx, b.sy);
-              ctx.stroke();
-            }
-          }
-        }
-
-        // Draw glowing vertices
-        for (const p of projected) {
-          ctx.fillStyle = p.accent
-            ? isLight
-              ? 'rgba(1, 182, 166, 0.75)'
-              : 'rgba(26, 214, 197, 0.85)'
-            : isLight
-            ? 'rgba(11, 46, 83, 0.35)'
-            : 'rgba(220, 238, 255, 0.45)';
-          ctx.beginPath();
-          ctx.arc(p.sx, p.sy, Math.max(1.2, p.r * 1.4), 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        if (!prefersReducedMotion) {
-          requestAnimationFrame(renderFrame);
-        }
-      };
-
-      renderFrame();
-    }
-  }
-
-  /* ------------------------------------------------------------------------
      2. Scroll Reading Progress Bar Fallback
      ------------------------------------------------------------------------ */
   const progressBar = document.querySelector('.scroll-progress');
@@ -350,59 +240,6 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Scroll-Lit Statement (Word-by-Word Lighting on Scroll)
-     ------------------------------------------------------------------------ */
-  const stmt = document.getElementById('scroll-statement');
-  if (stmt) {
-    const words = Array.from(stmt.querySelectorAll('.wd'));
-    const updateStatement = () => {
-      const rect = stmt.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      const progress = Math.min(1, Math.max(0, (vh * 0.85 - rect.top) / (vh * 0.6 + rect.height)));
-      const litCount = Math.round(progress * words.length);
-      words.forEach((w, idx) => w.classList.toggle('lit', idx < litCount));
-    };
-    updateStatement();
-    window.addEventListener('scroll', updateStatement, { passive: true });
-  }
-
-  /* ------------------------------------------------------------------------
-     5. Pinned 3-Stage Story Choreography (.rounds)
-     ------------------------------------------------------------------------ */
-  const roundsSection = document.querySelector('.rounds');
-  if (roundsSection) {
-    const nums = Array.from(roundsSection.querySelectorAll('.r-num span'));
-    const panels = Array.from(roundsSection.querySelectorAll('.r-panel'));
-    const bars = Array.from(roundsSection.querySelectorAll('.r-progress .seg'));
-
-    const updateRounds = () => {
-      if (window.innerWidth <= 900) return;
-      const rect = roundsSection.getBoundingClientRect();
-      const total = Math.max(1, roundsSection.offsetHeight - window.innerHeight);
-      const p = Math.min(1, Math.max(0, -rect.top / total));
-      const count = panels.length;
-      const activeIdx = Math.min(count - 1, Math.floor(p * count));
-
-      nums.forEach((n, i) => n.classList.toggle('on', i === activeIdx));
-      panels.forEach((panel, i) => panel.classList.toggle('on', i === activeIdx));
-      bars.forEach((seg, i) => {
-        seg.classList.toggle('on', i === activeIdx);
-        const fill = seg.querySelector('i');
-        if (fill) {
-          const segStart = i / count;
-          const segSpan = 1 / count;
-          const segProgress = Math.min(1, Math.max(0, (p - segStart) / segSpan));
-          fill.style.width = `${segProgress * 100}%`;
-        }
-      });
-    };
-
-    updateRounds();
-    window.addEventListener('scroll', updateRounds, { passive: true });
-    window.addEventListener('resize', updateRounds, { passive: true });
-  }
-
-  /* ------------------------------------------------------------------------
      6. Scroll-Filling Timeline Rail (.timeline)
      ------------------------------------------------------------------------ */
   const timelineRail = document.querySelector('.timeline .rail');
@@ -422,35 +259,6 @@
     };
     updateRail();
     window.addEventListener('scroll', updateRail, { passive: true });
-  }
-
-  /* ------------------------------------------------------------------------
-     7. Cursor-Reactive Radial Spotlight & 3D Ecosystem Stage Tilt
-     ------------------------------------------------------------------------ */
-  if (window.matchMedia('(hover: hover)').matches) {
-    document.querySelectorAll('.card-interactive, .bento-card').forEach((card) => {
-      card.addEventListener('pointermove', (e) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
-        card.style.setProperty('--my', `${e.clientY - rect.top}px`);
-      });
-    });
-
-    const ecoMap = document.querySelector('.ecosystem-map');
-    const ecoStage = document.querySelector('.ecosystem-stage');
-    if (ecoMap && ecoStage && !prefersReducedMotion) {
-      ecoStage.addEventListener('pointermove', (e) => {
-        const rect = ecoStage.getBoundingClientRect();
-        const nx = (e.clientX - rect.left) / rect.width - 0.5;
-        const ny = (e.clientY - rect.top) / rect.height - 0.5;
-        ecoMap.style.setProperty('--ry', `${(nx * 10).toFixed(2)}deg`);
-        ecoMap.style.setProperty('--rx', `${(8 - ny * 10).toFixed(2)}deg`);
-      });
-      ecoStage.addEventListener('pointerleave', () => {
-        ecoMap.style.setProperty('--ry', '0deg');
-        ecoMap.style.setProperty('--rx', '8deg');
-      });
-    }
   }
 
   /* ------------------------------------------------------------------------
@@ -939,19 +747,20 @@
   /* ------------------------------------------------------------------------
      16. Staggered Scroll Reveal (.reveal, .rise)
      ------------------------------------------------------------------------ */
-  const revealItems = Array.from(document.querySelectorAll('.reveal, .rise:not(.hero .rise)'));
+  const revealItems = Array.from(document.querySelectorAll('.reveal, .rise:not(.hero .rise), .mf-reveal-img, .mf-scroll-reveal'));
   document
-    .querySelectorAll('.grid-2, .grid-3, .grid-4, .bento, .bento-grid, .phase-list, .workflow-steps, .process-timeline')
+    .querySelectorAll('.grid-2, .grid-3, .grid-4, .mf-hero-strip, .mf-services-grid, .mf-partner-grid, .mf-projects-grid, .mf-exp-list, .mf-blog-grid, .gz-picked-top, .gz-picked-sub, .gz-tags-grid, .gz-contact-cards, .gz-services-grid, .phase-list, .workflow-steps, .process-timeline')
     .forEach((container) => {
       const children = Array.from(container.children).filter(
-        (c) => c.classList.contains('reveal') || c.classList.contains('rise')
+        (c) => c.classList.contains('reveal') || c.classList.contains('rise') || c.classList.contains('mf-scroll-reveal')
       );
       children.forEach((child, idx) => {
         child.style.setProperty('--reveal-delay', `${Math.min(idx, 7) * 65}ms`);
+        child.style.setProperty('--mf-delay', `${Math.min(idx, 7) * 75}ms`);
       });
     });
 
-  if ('IntersectionObserver' in window && !prefersReducedMotion) {
+  if ('IntersectionObserver' in window) {
     const revealObserver = new IntersectionObserver(
       (entries, observer) => {
         entries.forEach((entry) => {
@@ -969,7 +778,167 @@
   }
 
   /* ------------------------------------------------------------------------
-     17. Back-to-Top Button
+     17. Sample Directory Filter Tabs (.gz-filter-btn)
+     ------------------------------------------------------------------------ */
+  const gzFilterBtns = document.querySelectorAll('.gz-filter-btn[data-gz-filter]');
+  const gzListings = document.querySelectorAll('.gz-listing-card[data-gz-cat]');
+  if (gzFilterBtns.length && gzListings.length) {
+    gzFilterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.gzFilter;
+        gzFilterBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        gzListings.forEach((card) => {
+          const match = filter === 'all' || card.dataset.gzCat === filter;
+          card.hidden = !match;
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     18. Genz Homepage Interactions (Subscribe Preview, Topics Carousel, Feed Pagination)
+     ------------------------------------------------------------------------ */
+  const subForm = document.getElementById('gz-subscribe-form');
+  const subEmail = document.getElementById('gz-sub-email');
+  const subMsg = document.getElementById('gz-sub-msg');
+  if (subForm && subEmail && subMsg) {
+    subForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = subEmail.value.trim();
+      if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+        subMsg.textContent = 'Please enter a valid email address.';
+        subEmail.focus();
+        return;
+      }
+      subMsg.textContent = 'Preview only: newsletter signup is not connected to a backend yet.';
+      subForm.reset();
+    });
+  }
+
+  const topicsTrack = document.getElementById('gz-topics-track');
+  const topicsPrev = document.getElementById('gz-topics-prev');
+  const topicsNext = document.getElementById('gz-topics-next');
+  if (topicsTrack && topicsPrev && topicsNext) {
+    topicsPrev.addEventListener('click', () => {
+      topicsTrack.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+    topicsNext.addEventListener('click', () => {
+      topicsTrack.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+  }
+
+  const pageBtns = document.querySelectorAll('.gz-page-btn[data-gz-page-btn]');
+  const feedItems = document.querySelectorAll('.gz-feed-item[data-gz-page]');
+  if (pageBtns.length && feedItems.length) {
+    pageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetPage = btn.dataset.gzPageBtn;
+        pageBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle('is-active', active);
+          if (active) b.setAttribute('aria-current', 'page');
+          else b.removeAttribute('aria-current');
+        });
+        feedItems.forEach((item) => {
+          item.hidden = item.dataset.gzPage !== targetPage;
+        });
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     19. Minifolio-Inspired Cursor Ring & Magnetic Button Micro-Physics
+     ------------------------------------------------------------------------ */
+  if (window.matchMedia('(hover: hover)').matches && !prefersReducedMotion) {
+    const cursor = document.createElement('div');
+    cursor.className = 'mf-cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursor);
+
+    let cx = -100;
+    let cy = -100;
+    let tx = -100;
+    let ty = -100;
+    let rafId = null;
+
+    const tick = () => {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      const offset = cursor.classList.contains('is-active') ? 22 : 14;
+      cursor.style.transform = `translate3d(${(cx - offset).toFixed(1)}px, ${(cy - offset).toFixed(1)}px, 0)`;
+      if (Math.abs(tx - cx) > 0.2 || Math.abs(ty - cy) > 0.2) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    window.addEventListener(
+      'pointermove',
+      (e) => {
+        if (e.pointerType !== 'mouse') return;
+        tx = e.clientX;
+        ty = e.clientY;
+        cursor.classList.add('is-visible');
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('pointerleave', () => cursor.classList.remove('is-visible'));
+
+    document.querySelectorAll('a, button, summary, input, select, textarea').forEach((el) => {
+      el.addEventListener('pointerenter', () => cursor.classList.add('is-active'));
+      el.addEventListener('pointerleave', () => cursor.classList.remove('is-active'));
+    });
+
+    document.querySelectorAll('.btn-primary, .gz-arrow-btn').forEach((btn) => {
+      btn.addEventListener('pointermove', (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = ((e.clientX - r.left) / r.width - 0.5) * 8;
+        const dy = ((e.clientY - r.top) / r.height - 0.5) * 6;
+        btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+      });
+      btn.addEventListener('pointerleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     20. Scroll-Linked Badge Rotation & Community Notes Slider
+     ------------------------------------------------------------------------ */
+  const circleBadgeSvg = document.querySelector('.mf-circle-badge svg');
+  if (circleBadgeSvg) {
+    const syncScrollMotion = () => {
+      const deg = (window.scrollY || 0) * 0.14;
+      circleBadgeSvg.style.setProperty('--scroll-rot', `${deg.toFixed(1)}deg`);
+    };
+    syncScrollMotion();
+    window.addEventListener('scroll', syncScrollMotion, { passive: true });
+  }
+
+  const noteSlides = Array.from(document.querySelectorAll('.mf-note-featured[data-mf-note]'));
+  const notePrev = document.getElementById('mf-note-prev');
+  const noteNext = document.getElementById('mf-note-next');
+  if (noteSlides.length > 1 && notePrev && noteNext) {
+    let noteIdx = 0;
+    const showNote = (idx) => {
+      noteIdx = (idx + noteSlides.length) % noteSlides.length;
+      noteSlides.forEach((slide, i) => {
+        slide.hidden = i !== noteIdx;
+      });
+    };
+    notePrev.addEventListener('click', () => showNote(noteIdx - 1));
+    noteNext.addEventListener('click', () => showNote(noteIdx + 1));
+  }
+
+  /* ------------------------------------------------------------------------
+     21. Back-to-Top Button
      ------------------------------------------------------------------------ */
   const backToTop = document.getElementById('back-to-top');
   if (backToTop) {
