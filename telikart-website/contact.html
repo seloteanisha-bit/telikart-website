@@ -6,6 +6,7 @@
   <title>Contact Us — TeliKart B2B Business Community</title>
   <meta name="description" content="Connect with TeliKart to express interest in joining the business community, request an industry category, or discuss B2B partnerships.">
   <meta name="theme-color" content="#071321">
+  <meta property="og:image" content="assets/images/hd-contact-lounge.jpg">
   <link rel="icon" type="image/png" href="assets/logo/telikart-logo-mark.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +41,7 @@
             <li><a href="about.html">About Us</a></li>
             <li><a href="services.html">Services</a></li>
             <li><a href="how-it-works.html">How It Works</a></li>
-            <li><a href="categories.html">Categories</a></li>
+            <li class="nav-item-hidden"><a href="categories.html">Categories</a></li>
             <li><a href="contact.html" aria-current="page">Contact</a></li>
             <li class="nav-cta-item">
               <a class="btn btn-primary btn-sm nav-cta" href="contact.html?topic=join">Join Community</a>
@@ -61,82 +62,98 @@
   </div>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container page-hero-inner">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Contact Us</span>
-        </nav>
-        <h1>Contact Us</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <div class="page-jump-nav">
-          <a href="#contact-details">Contact Details</a>
-          <a href="#contact-form-section">Send Inquiry</a>
+    <!-- Editorial Split Page Hero -->
+    <section class="tk-page-split-hero">
+      <div class="container tk-split-hero-grid">
+        <div class="tk-split-hero-copy">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Contact Us</span>
+          </nav>
+          <h1>Start a Commercial <span style="color: var(--accent);">Conversation</span></h1>
+          <p class="section-lead">
+            Looking to register your company, suggest an industry circle, or explore a B2B partnership? Reach our onboarding team directly below.
+          </p>
+          <div class="page-jump-nav" style="justify-content: flex-start; margin-top: 22px;">
+            <a href="#contact-details">Direct Channels</a>
+            <a href="#contact-form-section">Send Inquiry</a>
+          </div>
+        </div>
+
+        <div class="tk-split-hero-media">
+          <img src="assets/images/hd-contact-lounge.jpg" alt="Two business professionals shaking hands in a sunlit contemporary corporate reception lounge" width="1248" height="832" fetchpriority="high">
+          <div class="tk-media-tag">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+            <span>Direct Onboarding Desk</span>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Unified Architectural Contact Workspace (Open Left Column + Form Right) -->
     <section id="contact-details" class="section">
-      <div class="container">
-        <!-- 2-Column Split: Contact Info Left + Location Map Right -->
-        <div class="mf-contact-split">
-          <div class="mf-scroll-reveal">
-            <span class="gz-badge">Contact Us</span>
-            <h2 class="section-title">Have a Question? Let's Talk!</h2>
-            <p class="section-lead">Looking to list your business, explore a sector circle, or discuss a partnership? Reach out using the details or form below.</p>
+      <div class="container tk-contact-workspace">
+        <aside class="tk-contact-rail mf-scroll-reveal">
+          <div>
+            <span class="gz-badge">Direct Channels</span>
+            <h2 class="section-title" style="font-size: clamp(1.65rem, 2.6vw, 2.2rem);">Let's Connect Your Business</h2>
+            <p class="section-lead" style="margin-top: 8px;">
+              Share your company scope and inquiry goals. Our directory team reviews every submission personally.
+            </p>
+          </div>
 
-            <div class="mf-contact-info-list">
-              <div class="mf-contact-info-item">
-                <span class="mf-circle-icon" style="margin: 0;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg></span>
-                <div>
-                  <span>Call Now </span>
-                  <strong>+XX XXXXX XXXXX</strong>
-                </div>
-              </div>
-
-              <div class="mf-contact-info-item">
-                <span class="mf-circle-icon" style="margin: 0;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg></span>
-                <div>
-                  <span>Email </span>
-                  <strong>hello@yourdomain.com</strong>
-                </div>
-              </div>
-
-              <div class="mf-contact-info-item">
-                <span class="mf-circle-icon" style="margin: 0;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg></span>
-                <div>
-                  <span>Address </span>
-                  <strong> Street Address, City, Country</strong>
-                </div>
+          <div class="tk-contact-channels">
+            <div class="tk-channel-row">
+              <span class="tk-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              </span>
+              <div>
+                <span>Phone Desk</span>
+                <strong>+1 (800) 555-0194</strong>
               </div>
             </div>
 
-            <div class="mf-social-row" aria-label="Social media placeholders">
-              <span>Social:</span>
-              <a href="contact.html" aria-label="Facebook placeholder"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
-              <a href="contact.html" aria-label="Twitter placeholder"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
-              <a href="contact.html" aria-label="Instagram placeholder"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path></svg></a>
-              <a href="contact.html" aria-label="LinkedIn placeholder"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+            <div class="tk-channel-row">
+              <span class="tk-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              </span>
+              <div>
+                <span>Email</span>
+                <strong>hello@telikart.com</strong>
+              </div>
+            </div>
+
+            <div class="tk-channel-row">
+              <span class="tk-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              </span>
+              <div>
+                <span>Regional Office</span>
+                <strong>400 Commerce Plaza, Suite 900</strong>
+              </div>
             </div>
           </div>
 
-          <div class="gz-map-card mf-scroll-reveal">
-            <div class="gz-map-preview" style="min-height: 370px;">
-              <div class="gz-map-pin-box">
-                <span class="gz-contact-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                </span>
-                <h3>Office Location </h3>
-                <!-- <p>Replace this map placeholder with your official office embed or regional headquarters details.</p> -->
-              </div>
-            </div>
+          <div class="tk-next-steps">
+            <span class="tk-index-kicker">What Happens Next</span>
+            <ol>
+              <li><span>01</span><p>Your business profile details and sector fit are reviewed.</p></li>
+              <li><span>02</span><p>We assign your company to the appropriate industry circles.</p></li>
+              <li><span>03</span><p>You receive onboarding access and partner matching options.</p></li>
+            </ol>
           </div>
-        </div>
 
-        <!-- Full-Width Get In Touch Form Card -->
+          <div class="mf-social-row" aria-label="Social media links">
+            <span>Connect:</span>
+            <a href="contact.html" aria-label="Facebook"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="contact.html" aria-label="Twitter"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg></a>
+            <a href="contact.html" aria-label="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+          </div>
+        </aside>
+
         <div id="contact-form-section" class="mf-contact-form-box mf-scroll-reveal">
-          <h2>Get In Touch</h2>
+          <h2>Send an Inquiry</h2>
 
           <div class="form-banner form-banner-success" id="form-success" role="status" aria-live="polite" hidden>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
@@ -157,20 +174,20 @@
           <form id="contact-form" novalidate>
             <div class="form-grid">
               <div class="field">
-                <label for="full-name">Enter Your Name <span class="req" aria-hidden="true">*</span></label>
-                <input type="text" id="full-name" name="fullName" required minlength="2" autocomplete="name" placeholder="Enter Your Name" data-error="full-name-error">
+                <label for="full-name">Full Name <span class="req" aria-hidden="true">*</span></label>
+                <input type="text" id="full-name" name="fullName" required minlength="2" autocomplete="name" placeholder="Enter your full name" data-error="full-name-error">
                 <div id="full-name-error" class="error-msg"><span role="img" aria-label="Error">!</span> Please enter your full name.</div>
               </div>
 
               <div class="field">
-                <label for="phone">Enter Your Number <span class="req" aria-hidden="true">*</span></label>
-                <input type="tel" id="phone" name="phone" required pattern="^[+]?[0-9\s\(\)\-]{7,20}$" autocomplete="tel" placeholder="Enter Your Number" data-error="phone-error">
+                <label for="phone">Phone Number <span class="req" aria-hidden="true">*</span></label>
+                <input type="tel" id="phone" name="phone" required pattern="^[+]?[0-9\s\(\)\-]{7,20}$" autocomplete="tel" placeholder="+1 (555) 234-5678" data-error="phone-error">
                 <div id="phone-error" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a valid phone number (7–20 digits).</div>
               </div>
 
               <div class="field">
-                <label for="email">Enter Your Email <span class="req" aria-hidden="true">*</span></label>
-                <input type="email" id="email" name="email" required autocomplete="email" placeholder="Enter Your Email" data-error="email-error">
+                <label for="email">Work Email <span class="req" aria-hidden="true">*</span></label>
+                <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@company.com" data-error="email-error">
                 <div id="email-error" class="error-msg"><span role="img" aria-label="Error">!</span> Enter a valid email address.</div>
               </div>
 
@@ -206,16 +223,16 @@
               </div>
 
               <div class="field field-full">
-                <label for="message">Enter Your Message <span class="req" aria-hidden="true">*</span></label>
-                <textarea id="message" name="message" rows="5" required minlength="10" placeholder="Enter Your Message" data-error="message-error"></textarea>
+                <label for="message">Message <span class="req" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" rows="5" required minlength="10" placeholder="Tell us about your business, offerings, or partnership goals..." data-error="message-error"></textarea>
                 <div id="message-error" class="error-msg"><span role="img" aria-label="Error">!</span> Please enter at least 10 characters.</div>
               </div>
             </div>
 
             <div class="form-footer">
               <button type="submit" class="btn btn-primary btn-lg btn-block">
-                <span>Send Message</span>
-                <span>&#8599;</span>
+                <span>Send Inquiry</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
               </button>
             </div>
           </form>
@@ -258,13 +275,12 @@
       <div class="footer-bottom">
         <p>Copyright &copy; 2026 <span class="mf-footer-copy-brand">TeliKart</span>. All rights reserved.</p>
         <div class="footer-legal" style="gap: 24px;">
-          <a href="#">Terms &amp; Conditions</a>
+         <a href="#">Terms &amp; Conditions</a>
           <a href="#">Privacy Policy</a>
         </div>
       </div>
     </div>
   </footer>
-
   <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="18 15 12 9 6 15"></polyline></svg>
   </button>

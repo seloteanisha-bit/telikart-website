@@ -61,68 +61,64 @@
   </div>
 
   <main id="main-content">
-    <section class="page-hero">
-      <div class="container page-hero-inner">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-          <a href="index.html">Home</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">About Us</span>
-        </nav>
-        <h1>About Us</h1>
-        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
-        <div class="page-jump-nav">
-          <a href="#overview">Our Mission</a>
-          <a href="#ecosystem">B2B Ecosystem</a>
-          <a href="#trust">Trust &amp; Vision</a>
+    <!-- 1. Hero Split with Diagonal Masked B2B Photo -->
+    <section class="ab-hero" aria-labelledby="about-hero-title">
+      <div class="ab-hero-inner">
+        <span class="ab-hero-pill">B2B Network</span>
+        <span class="ab-hero-kicker">About Us</span>
+        <h1 id="about-hero-title">
+          Build Stronger Business Connections with <span>TeliKart</span>
+        </h1>
+        <p>
+          A trusted B2B network connecting manufacturers, suppliers, distributors, and service providers across industries.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="services.html">
+            <span>Explore Services</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+          <a class="btn btn-outline-light btn-lg" href="#ecosystem">Watch Overview</a>
         </div>
+      </div>
+
+      <div class="ab-hero-media mf-reveal-img">
+        <img src="assets/images/about-hero-team.jpg" alt="Operations managers reviewing digital business profiles in a warehouse" width="1200" height="800">
       </div>
     </section>
 
-    <!-- 1. About Split with Rotating Stamp -->
-    <section id="overview" class="section" aria-labelledby="about-overview-title">
-      <div class="container mf-about-grid">
-        <div class="mf-about-media mf-scroll-reveal">
-          <div class="mf-about-photo mf-reveal-img">
-            <img src="assets/images/about-ecosystem.jpg" alt="TeliKart business community illustration" width="1200" height="900">
-          </div>
-          <div class="mf-circle-badge" aria-hidden="true">
-            <svg viewBox="0 0 100 100">
-              <defs>
-                <path id="mfAboutCircle" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0"></path>
-              </defs>
-              <text fill="currentColor" font-size="9.5" font-weight="700" letter-spacing="2.2">
-                <textPath href="#mfAboutCircle">TELIKART • B2B NETWORK • COMMUNITY •</textPath>
-              </text>
-            </svg>
-            <span class="mf-circle-badge-center">B2B</span>
+    <!-- 2. About Our B2B Directory (Light Band) -->
+    <section id="overview" class="ab-light-band" aria-labelledby="about-overview-title">
+      <div class="container ab-split">
+        <div class="ab-photo-frame mf-reveal-img mf-scroll-reveal">
+          <img src="assets/images/hd-about-directory.jpg" alt="B2B professionals discussing business partnerships in a modern glass-walled office" width="1248" height="832" loading="lazy">
+          <div class="ab-float-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            <span>Verified Business Network</span>
           </div>
         </div>
 
         <div class="mf-scroll-reveal">
-          <span class="gz-badge">Who We Are</span>
+          <span class="gz-badge">About TeliKart</span>
           <h2 id="about-overview-title" class="section-title">About Our B2B Directory</h2>
-          <p class="section-lead">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco.
+          <p class="section-lead" style="margin-bottom: 20px;">
+            TeliKart brings companies together inside one structured directory—making it straightforward to present your capabilities, evaluate regional partners, and initiate direct commercial relationships.
           </p>
-          <div class="mf-quote-box">
-            "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur."
-          </div>
           <ul class="mf-checklist">
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Structured Business Profiles</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span>7+ Dedicated Industry Circles</span></li>
             <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Role-Based Privacy Controls</span></li>
-            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Phased Community Roadmap</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Cross-Industry Networking</span></li>
           </ul>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="services.html">Explore Services &#8599;</a>
-            <a class="btn btn-outline" href="product-tour.html">Interactive Product Tour</a>
-          </div>
+          <a class="btn btn-primary" href="services.html">
+            <span>Explore Services</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
         </div>
       </div>
     </section>
 
-    <!-- 2. Interactive B2B Ecosystem Role Map (consolidated from Ecosystem) -->
-    <section id="ecosystem" class="section section-soft" aria-labelledby="eco-about-title">
+    <!-- 3. B2B Ecosystem Role Map (Deep Navy Band) -->
+    <section id="ecosystem" class="ab-eco-band" aria-labelledby="eco-about-title">
       <div class="container">
         <div class="mf-section-head-center mf-scroll-reveal">
           <span class="gz-badge">B2B Ecosystem</span>
@@ -158,60 +154,93 @@
           </div>
 
           <div class="ecosystem-detail" aria-live="polite">
+            <div class="ab-eco-photo">
+              <img src="assets/images/about-mfg-floor.jpg" alt="Automated industrial manufacturing floor" loading="lazy">
+            </div>
             <span class="eco-detail-label">Selected Network Role</span>
             <h3 id="eco-detail-title">Manufacturers</h3>
             <p id="eco-detail-desc"></p>
             <span class="eco-conn-heading">Key Community Connections</span>
             <ul id="eco-detail-tags" class="eco-tags"></ul>
-            <a class="btn btn-primary btn-sm" href="ecosystem.html">Open Match Simulator &#8599;</a>
+            <a class="btn btn-primary btn-sm" href="ecosystem.html">Open Match Simulator &rarr;</a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Trust, Infrastructure & Platform Vision -->
-    <section id="trust" class="section" aria-labelledby="trust-about-title">
-      <div class="container">
-        <div class="mf-section-head-center mf-scroll-reveal">
+    <!-- 4. Trust & Vision Split (Light Band) -->
+    <section id="trust" class="ab-light-band" aria-labelledby="trust-about-title">
+      <div class="container ab-split">
+        <div class="mf-scroll-reveal">
           <span class="gz-badge">Trust &amp; Vision</span>
           <h2 id="trust-about-title" class="section-title">Built for Reliability &amp; Long-Term Growth</h2>
-          <p class="section-subtitle">Key technical and governance principles supporting the TeliKart community.</p>
+          <p class="section-lead" style="margin-bottom: 20px;">
+            Key technical and governance principles supporting the TeliKart community.
+          </p>
+          <ul class="mf-checklist" style="grid-template-columns: 1fr;">
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Verified Access &amp; Role Separation</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Resilient Cloud Foundation</span></li>
+            <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg><span>Phased Platform Roadmap</span></li>
+          </ul>
+          <a class="btn btn-outline" style="color: #0B2E53; border-color: rgba(11,46,83,0.28);" href="roadmap.html">Learn More &rarr;</a>
         </div>
 
-        <div class="mf-exp-list">
-          <article class="mf-exp-row mf-scroll-reveal">
-            <div class="mf-exp-left">
-              <h3>Verified Access &amp; Role Separation</h3>
-              <ul class="mf-exp-bullets">
-                <li>&bull; Modern sign-in protections separating member workspaces from directory moderation.</li>
-                <li>&bull; Transparent visibility settings controlling how contact details appear.</li>
-              </ul>
+        <div class="ab-photo-frame mf-reveal-img mf-scroll-reveal">
+          <img src="assets/images/about-office-building.jpg" alt="Modern glass corporate office building" width="1200" height="800" loading="lazy">
+          <div class="ab-float-badge">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+            <span>Trusted by Businesses</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. How It Works — Three Simple Steps -->
+    <section class="ab-steps-band" aria-labelledby="ab-steps-title">
+      <div class="container">
+        <div class="mf-section-head-center mf-scroll-reveal" style="margin-bottom: 12px;">
+          <span class="gz-badge">How It Works</span>
+          <h2 id="ab-steps-title" class="section-title" style="color: #0B2E53;">Three Simple Steps</h2>
+          <p class="section-subtitle" style="color: #415A72;">Start connecting with credible businesses in just a few steps.</p>
+        </div>
+
+        <div class="ab-steps-grid">
+          <article class="ab-step-card mf-scroll-reveal">
+            <span class="ab-step-num">01</span>
+            <div>
+              <h3>Create Your Business Profile</h3>
+              <p>Add your company details, products, and service regions.</p>
             </div>
-            <div class="mf-exp-right"><span class="mf-exp-stage">Governance</span></div>
           </article>
 
-          <article class="mf-exp-row mf-scroll-reveal">
-            <div class="mf-exp-left">
-              <h3>Resilient Cloud Foundation</h3>
-              <ul class="mf-exp-bullets">
-                <li>&bull; Encrypted HTTPS transport across web and mobile concept experiences.</li>
-                <li>&bull; Modular directory architecture ready for regional expansion.</li>
-              </ul>
+          <article class="ab-step-card mf-scroll-reveal">
+            <span class="ab-step-num">02</span>
+            <div>
+              <h3>Explore Industry Circles</h3>
+              <p>Find relevant partners across 7+ industry sectors.</p>
             </div>
-            <div class="mf-exp-right"><span class="mf-exp-stage">Infrastructure</span></div>
           </article>
 
-          <article class="mf-exp-row mf-scroll-reveal">
-            <div class="mf-exp-left">
-              <h3>Phased Platform Roadmap</h3>
-              <ul class="mf-exp-bullets">
-                <li>&bull; Stage 1: Core company profiles &amp; industry directory.</li>
-                <li>&bull; Stage 2 &amp; 3: Assisted partner matching and direct requirement publishing.</li>
-              </ul>
+          <article class="ab-step-card mf-scroll-reveal">
+            <span class="ab-step-num">03</span>
+            <div>
+              <h3>Connect &amp; Collaborate</h3>
+              <p>Reach out directly and build lasting partnerships.</p>
             </div>
-            <div class="mf-exp-right"><span class="mf-exp-stage">Roadmap</span></div>
           </article>
         </div>
+      </div>
+    </section>
+
+    <!-- 6. Bottom CTA Banner -->
+    <section class="ab-cta-band" aria-label="Join TeliKart Network">
+      <div class="ab-cta-inner">
+        <h2 style="color: #FFFFFF; font-size: clamp(1.5rem, 2.5vw, 2rem);">TeliKart</h2>
+        <p>Structured B2B directory connecting verified manufacturers, logistics carriers, wholesalers, and enterprise service teams.</p>
+        <a class="btn btn-primary" href="contact.html?topic=join">Join Our Network &rarr;</a>
+      </div>
+      <div class="ab-cta-media">
+        <img src="assets/images/about-hero-team.jpg" alt="B2B team collaboration" loading="lazy">
       </div>
     </section>
   </main>
